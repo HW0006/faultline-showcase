@@ -12,6 +12,12 @@ Robot software changes every day. Sometimes a harmless-looking update makes the 
 
 This page is a summary. The code is in a private repository. **I'm happy to walk through it live.**
 
+## See how it works
+
+![Animation in four steps: two versions of a simulated car approach a stopped car and only the newer one crashes; a search tests 7 of 164 updates to find the cause; one line in one of 27 files is singled out; the official fix passes all 13 scenarios.](faultline-demo.gif)
+
+The car positions, search steps and results are recorded from real runs on the bug described below. The pauses are added so you can follow along. The two code lines shown are from HighwayEnv, not from Faultline.
+
 ## A real bug in a real project
 
 [HighwayEnv](https://github.com/Farama-Foundation/HighwayEnv) is an open-source driving simulator. In April 2020, a cleanup commit called "Drop Python 2.7 support" changed 27 files. One shortened line made simulated cars stop braking for traffic. It was reported 20 days later ([issue 65](https://github.com/Farama-Foundation/HighwayEnv/issues/65)).
@@ -58,6 +64,12 @@ This page is a summary. The code is in a private repository. **I'm happy to walk
 5. **存成重播測試**：同樣的錯誤再出現時就能抓到
 
 本頁是摘要，程式碼放在私人儲存庫。**我很樂意現場示範說明。**
+
+### 看看它如何運作
+
+![四個步驟的動畫：兩個版本的模擬車輛駛向一輛停住的車，只有新版本撞上；從 164 個更新中測試 7 個，找出原因；在 27 個檔案中指出其中一行；官方修正通過全部 13 個情境。](faultline-demo.gif)
+
+車輛位置、搜尋步驟和結果，都錄自下方這個真實錯誤的實際執行；停頓是為了方便觀看而加上的。畫面中的兩行程式碼來自 HighwayEnv，不是 Faultline 的程式碼。
 
 ### 真實專案中的真實錯誤
 
