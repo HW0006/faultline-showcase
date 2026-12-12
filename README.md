@@ -54,11 +54,38 @@ The project's fix note describes the same cause. My first version found this com
 | Right commit, of those blocked | 180 of 180 |
 | Right layer, of those blocked | 172 of 180 |
 
+## Robots that never behave the same way twice
+
+Judging by one run each would have blocked *identical* software 183 times out of 200. So Faultline can also run each version many times, test anything suspicious again on fresh runs, and double-check the commit it blames. If the evidence is not clear, it says "not sure".
+
+Simulated delivery robot with random starting positions, walking speeds, sensor noise and braking. 20 different bugs, each hidden in 10 project histories not used for tuning, 20 runs per version:
+
+| Check | Result |
+|---|---|
+| Bad updates blocked | 187 of 200 |
+| False alarms on harmless updates | 0 of 160 |
+| Right commit, when it named one | 186 of 186 |
+| Right layer, when it named one | 176 of 186 |
+| Bad code accepted as a fix | 0 of 186 |
+
+Rare failures need more runs. How often it blocked a bug that only appears on some trips:
+
+| Robot fails on | 20 runs | 60 runs |
+|---|---|---|
+| 1 trip in 4 | 10 of 10 | 10 of 10 |
+| 1 trip in 10 | 2 of 10 | 10 of 10 |
+| 1 trip in 20 | 0 of 10 | 9 of 10 |
+| 1 trip in 50 | 0 of 10 | 0 of 10 |
+
+With varied starting conditions, it also found the same commits in HighwayEnv and ir-sim again, and proved both official fixes.
+
 ## Limits
 
 - **The HighwayEnv bug was already known.** I chose it by reading the issue first. The tool was not given the answer, but the scenarios were written knowing it. The ir-sim bug was found by scanning, but the project had already fixed it.
 - **Simulators only.** Nothing here has run on a real robot or vehicle.
-- **It needs repeatable runs.** If the good version gives different results twice, it stops. Real robots vary every time, so they would need many runs and statistics, which it does not do yet.
+- **Robots that vary need hundreds of runs per search.** ir-sim took 23 minutes in simulation. On real hardware this would be slow, so simulators and test rigs come first.
+- **I designed the random variation.** A real robot's will be different, and may drift over a day, which Faultline does not handle.
+- **Very rare failures are missed**, as the table above shows.
 - **It cannot tell a mistake from a deliberate change.** A person decides that.
 - **It only sees what its scenarios test.** One planted bug was never caught because no scenario covered it.
 - **Bugs split across two layers** are usually blamed on only one.
@@ -123,11 +150,38 @@ The project's fix note describes the same cause. My first version found this com
 | 攔下後找對 commit | 180 次中 180 次 |
 | 攔下後找對軟體層 | 180 次中 172 次 |
 
+### 每次行為都不同的機器人
+
+如果每個版本只跑一次就下判斷，*完全相同*的軟體在 200 次中會被錯誤攔下 183 次。因此 Faultline 也可以讓每個版本跑很多次，對可疑的結果用全新的執行再測一次，並再次確認它指出的 commit。證據不夠清楚時，它會回答「不確定」。
+
+模擬的送貨機器人，起始位置、行人速度、感測器雜訊和煞車力道都會隨機變化。20 種錯誤，每種藏進 10 份未用於調整的專案歷史，每個版本跑 20 次：
+
+| 檢查項目 | 結果 |
+|---|---|
+| 攔下有問題的更新 | 200 次中 187 次 |
+| 對無害更新的誤報 | 160 次中 0 次 |
+| 指出 commit 時，找對的次數 | 186 次中 186 次 |
+| 指出 commit 時，找對軟體層的次數 | 186 次中 176 次 |
+| 把有問題的程式誤認為已修正 | 186 次中 0 次 |
+
+罕見的故障需要更多次執行。對於只在部分行程出現的錯誤，攔下的次數如下：
+
+| 機器人故障頻率 | 跑 20 次 | 跑 60 次 |
+|---|---|---|
+| 每 4 趟 1 次 | 10 次中 10 次 | 10 次中 10 次 |
+| 每 10 趟 1 次 | 10 次中 2 次 | 10 次中 10 次 |
+| 每 20 趟 1 次 | 10 次中 0 次 | 10 次中 9 次 |
+| 每 50 趟 1 次 | 10 次中 0 次 | 10 次中 0 次 |
+
+在起始條件隨機變化的情況下，它也再次找到 HighwayEnv 和 ir-sim 的相同 commit，並證明兩個官方修正都有效。
+
 ### 限制
 
 - **HighwayEnv 的錯誤是已知的。** 我先讀了 issue 才選它。工具沒有拿到答案，但撰寫情境時我已經知道答案。ir-sim 的錯誤是掃描找到的，但專案早已修正。
 - **只在模擬器中測試過**，沒有在真實的機器人或車輛上執行。
-- **需要可重複的結果。** 如果正常版本跑兩次結果不同，它就會停止。真實機器人每次都有差異，需要多次執行和統計分析，目前還做不到。
+- **行為會變化的機器人，每次搜尋需要數百次執行。** ir-sim 在模擬中花了 23 分鐘。在真實硬體上會很慢，所以較適合先用於模擬器和測試台。
+- **隨機變化是我自己設計的。** 真實機器人的變化會不同，也可能在一天之中逐漸偏移，Faultline 無法處理這種情況。
+- **非常罕見的故障會漏掉**，如上表所示。
 - **無法分辨錯誤和刻意的改變**，這要由人來判斷。
 - **只能發現情境有測到的問題。** 有一種植入的錯誤從未被抓到，因為沒有情境涵蓋它。
 - **橫跨兩個軟體層的錯誤**，通常只會指出其中一層。
