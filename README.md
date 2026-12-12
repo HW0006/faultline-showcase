@@ -29,6 +29,20 @@ The car positions, search steps and results are recorded from real runs on the b
 | Find the place | 1 of 27 files, line 83, the line the official fix changed |
 | Prove the official fix | 12 failures before, 0 after |
 
+## A second real project
+
+[ir-sim](https://github.com/hanruihua/ir-sim) is an open-source robot navigation simulator. I wrote 31 driving scenarios before reading what any of its updates changed, then scanned 484 commits in about 2.5 minutes.
+
+One April 2026 update stood out. After it, robots that can move in any direction never reached their goals when swapping places, and six of them collided. The project fixed it four months later.
+
+| Step | Faultline's result |
+|---|---|
+| Find the commit | [`a993bad`](https://github.com/hanruihua/ir-sim/commit/a993bad), after running 6 of 83 |
+| Find the place | 3 of 23 changed files, which only work as a group |
+| Prove the [official fix](https://github.com/hanruihua/ir-sim/commit/7b06c2d) | 4 problems before, 0 after |
+
+The project's fix note describes the same cause. My first version found this commit but could not name the files, so I added a step that finds the smallest group of changes to blame. Only this one real bug has needed that step so far.
+
 ## Planted bugs in a simulated hospital delivery robot
 
 19 different bugs, each hidden in 10 random project histories:
@@ -42,14 +56,16 @@ The car positions, search steps and results are recorded from real runs on the b
 
 ## Limits
 
-- **The real bug was already known.** I chose it by reading the issue first. The tool was not given the answer, but the scenarios were written knowing it.
+- **The HighwayEnv bug was already known.** I chose it by reading the issue first. The tool was not given the answer, but the scenarios were written knowing it. The ir-sim bug was found by scanning, but the project had already fixed it.
 - **Simulators only.** Nothing here has run on a real robot or vehicle.
+- **It needs repeatable runs.** If the good version gives different results twice, it stops. Real robots vary every time, so they would need many runs and statistics, which it does not do yet.
+- **It cannot tell a mistake from a deliberate change.** A person decides that.
 - **It only sees what its scenarios test.** One planted bug was never caught because no scenario covered it.
 - **Bugs split across two layers** are usually blamed on only one.
 - **The planted bugs, scenarios and tool have the same author.** The 190 trials repeat 19 bugs.
 - **Each new project needs its own test adapter.**
 
-**Built with:** Python and Git, with Claude Code.
+**Built with:** Rust and Git, with Claude Code. Small Python scripts run the software being tested.
 
 ---
 
@@ -82,6 +98,20 @@ The car positions, search steps and results are recorded from real runs on the b
 | 找出位置 | 27 個檔案中的 1 個，第 83 行，正是官方修正的那一行 |
 | 證明官方修正有效 | 修正前 12 個失敗，修正後 0 個 |
 
+### 第二個真實專案
+
+[ir-sim](https://github.com/hanruihua/ir-sim) 是開源的機器人導航模擬器。我在閱讀它的任何更新內容之前，先寫好 31 個行駛情境，再用大約 2.5 分鐘掃描 484 個 commit。
+
+2026 年 4 月的一個更新特別突出：更新之後，能朝任意方向移動的機器人在互換位置時永遠到不了目標，六台同時移動時還會相撞。專案在四個月後修正了這個問題。
+
+| 步驟 | Faultline 的結果 |
+|---|---|
+| 找出 commit | [`a993bad`](https://github.com/hanruihua/ir-sim/commit/a993bad)，83 個中只跑了 6 個 |
+| 找出位置 | 23 個更動檔案中的 3 個，這些更動必須一起才能運作 |
+| 證明[官方修正](https://github.com/hanruihua/ir-sim/commit/7b06c2d)有效 | 修正前 4 個問題，修正後 0 個 |
+
+專案的修正說明描述了相同的原因。我的第一版找到了這個 commit，卻無法指出是哪些檔案，所以我加了一個步驟，找出應該負責的最小一組更動。到目前為止，只有這一個真實錯誤用到這個步驟。
+
 ### 在模擬的醫院送貨機器人中植入錯誤
 
 19 種錯誤，每種藏進 10 份隨機產生的專案歷史：
@@ -95,11 +125,13 @@ The car positions, search steps and results are recorded from real runs on the b
 
 ### 限制
 
-- **這個真實錯誤是已知的。** 我先讀了 issue 才選它。工具沒有拿到答案，但撰寫情境時我已經知道答案。
+- **HighwayEnv 的錯誤是已知的。** 我先讀了 issue 才選它。工具沒有拿到答案，但撰寫情境時我已經知道答案。ir-sim 的錯誤是掃描找到的，但專案早已修正。
 - **只在模擬器中測試過**，沒有在真實的機器人或車輛上執行。
+- **需要可重複的結果。** 如果正常版本跑兩次結果不同，它就會停止。真實機器人每次都有差異，需要多次執行和統計分析，目前還做不到。
+- **無法分辨錯誤和刻意的改變**，這要由人來判斷。
 - **只能發現情境有測到的問題。** 有一種植入的錯誤從未被抓到，因為沒有情境涵蓋它。
 - **橫跨兩個軟體層的錯誤**，通常只會指出其中一層。
 - **植入的錯誤、情境和工具都出自同一位作者。** 190 次測試是 19 種錯誤的重複。
 - **每個新專案都需要專屬的測試轉接程式。**
 
-**使用技術：** Python 與 Git，並使用 Claude Code 開發。
+**使用技術：** Rust 與 Git，並使用 Claude Code 開發。受測軟體由小型 Python 腳本執行。
